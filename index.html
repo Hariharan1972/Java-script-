@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Chronos — Stopwatch & Countdown Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Chronos home">
+        <span class="brand-mark">◷</span><span>CHRONOS<span class="brand-light"> / TIME SUITE</span></span>
+      </a>
+      <div class="top-actions">
+        <div class="date-clock"><b id="liveClock">--:--:--</b><small id="liveDate">Loading date…</small></div>
+        <span class="live-status"><i></i> READY TO TRACK</span>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme" title="Toggle light/dark theme">☼</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">PRECISION MEETS SIMPLICITY</p>
+          <h1>Make every<br><span>second count.</span></h1>
+          <p class="intro-copy">A focused workspace for tracking time, building momentum, and staying in control of your day.</p>
+        </div>
+        <div class="intro-chip"><span class="chip-icon">✦</span><div><b>YOUR TIME,</b><small>YOUR RHYTHM</small></div></div>
+      </section>
+
+      <section class="workspace">
+        <nav class="tabs" aria-label="Timer mode">
+          <button class="tab active" data-panel="stopwatchPanel"><span>◴</span> Stopwatch</button>
+          <button class="tab" data-panel="timerPanel"><span>◷</span> Countdown</button>
+        </nav>
+
+        <section class="panel active" id="stopwatchPanel">
+          <div class="panel-heading"><div><p class="eyebrow">MODE 01</p><h2>Stopwatch</h2></div><span class="mode-tag">ELAPSED TIME</span></div>
+          <div class="clock-area">
+            <div class="clock-label"><span class="pulse"></span> LIVE SESSION</div>
+            <div class="time-display" id="stopwatchDisplay" aria-live="off">00:00<span class="milliseconds">.00</span></div>
+            <p class="clock-caption" id="stopwatchCaption">Ready when you are.</p>
+            <div class="progress-track"><div class="progress-fill" id="stopwatchProgress"></div></div>
+          </div>
+          <div class="controls">
+            <button class="btn btn-secondary" id="lapBtn" disabled>＋ Add lap</button>
+            <button class="btn btn-primary" id="startStopwatch">▶ Start</button>
+            <button class="btn btn-quiet" id="resetStopwatch">↺ Reset</button>
+          </div>
+          <div class="laps-section">
+            <div class="section-title"><h3>Lap history</h3><span id="lapCount">0 LAPS</span></div>
+            <div class="lap-list" id="lapList"><div class="empty-state"><span>◷</span><p>Your lap times will appear here.</p></div></div>
+          </div>
+        </section>
+
+        <section class="panel" id="timerPanel">
+          <div class="panel-heading"><div><p class="eyebrow">MODE 02</p><h2>Countdown timer</h2></div><span class="mode-tag">FOCUS SESSION</span></div>
+          <div class="clock-area timer-clock-area">
+            <div class="clock-label"><span class="pulse"></span> TIME REMAINING</div>
+            <div class="timer-tools"><button class="mini-btn" id="fullscreenBtn" title="Full-screen timer">⛶ Full screen</button><button class="mini-btn" id="focusBtn" aria-pressed="false">◎ Focus mode</button></div>
+            <div class="time-display" id="timerDisplay">05:00<span class="milliseconds">.0</span></div>
+            <p class="clock-caption" id="timerCaption">Set a duration and get focused.</p>
+            <div class="progress-track"><div class="progress-fill" id="timerProgress"></div></div>
+          </div>
+          <div class="duration-editor">
+            <label>SET DURATION</label>
+            <div class="time-inputs">
+              <div><input id="minutesInput" type="number" min="0" max="999" value="5" aria-label="Minutes"><small>MINUTES</small></div>
+              <span>:</span>
+              <div><input id="secondsInput" type="number" min="0" max="59" value="0" aria-label="Seconds"><small>SECONDS</small></div>
+            </div>
+            <div class="presets">
+              <button data-seconds="60">1 min</button><button data-seconds="300" class="selected">5 min</button><button data-seconds="600">10 min</button><button data-seconds="1500">25 min</button>
+            </div>
+          </div>
+          <div class="alarm-settings"><label for="alarmTone">COMPLETION SOUND</label><select id="alarmTone"><option value="chime">Soft chime</option><option value="beep">Classic beep</option><option value="pulse">Double pulse</option><option value="silent">Silent</option></select><button class="mini-btn" id="testAlarm">♪ Test</button></div>
+          <div class="controls">
+            <button class="btn btn-secondary" id="resetTimer">↺ Reset</button>
+            <button class="btn btn-primary" id="startTimer">▶ Start timer</button>
+          </div>
+        </section>
+      </section>
+      <section class="history-card">
+        <div class="section-title"><div><p class="eyebrow">YOUR PROGRESS</p><h2>Session history</h2></div><button class="mini-btn" id="clearHistory">Clear history</button></div>
+        <div class="stats-grid"><div class="stat-box"><small>TOTAL TRACKED</small><b id="totalTracked">0m 00s</b></div><div class="stat-box"><small>COMPLETED SESSIONS</small><b id="sessionCount">0</b></div><div class="stat-box"><small>LAST SESSION</small><b id="lastSession">—</b></div></div>
+        <div id="sessionHistory" class="session-history"><div class="empty-state"><span>✦</span><p>Your completed sessions will show up here.</p></div></div>
+      </section>
+      <section class="shortcuts"><b>QUICK SHORTCUTS</b><span><kbd>Space</kbd> Start / pause</span><span><kbd>R</kbd> Reset active timer</span><span><kbd>L</kbd> Add stopwatch lap</span><span><kbd>F</kbd> Full screen</span></section>
+      <footer><span>CHRONOS TIME SUITE</span><span>DESIGNED FOR FOCUS · BUILT FOR EVERY SECOND</span><span id="year"></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
